@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GestureTech — Downloads & Installation</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --surface: #161616;
+    --surface2: #1e1e1e;
+    --border: #2a2a2a;
+    --accent: #c0272d;
+    --accent-glow: rgba(192,39,45,0.18);
+    --accent-muted: rgba(192,39,45,0.55);
+    --green: #22c55e;
+    --green-bg: rgba(34,197,94,0.08);
+    --green-border: rgba(34,197,94,0.25);
+    --yellow: #eab308;
+    --yellow-bg: rgba(234,179,8,0.08);
+    --yellow-border: rgba(234,179,8,0.25);
+    --blue: #3b82f6;
+    --blue-bg: rgba(59,130,246,0.08);
+    --blue-border: rgba(59,130,246,0.25);
+    --purple: #a855f7;
+    --purple-bg: rgba(168,85,247,0.08);
+    --purple-border: rgba(168,85,247,0.25);
+    --text: #f0f0f0;
+    --text-muted: #888;
+    --text-dim: #555;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* === HEADER === */
+  .header {
+    padding: 56px 24px 48px;
+    text-align: center;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% -10%, rgba(192,39,45,0.22) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(192,39,45,0.12);
+    border: 1px solid var(--accent-muted);
+    color: #ff7b7f;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 22px;
+  }
+
+  .header h1 {
+    font-size: clamp(36px, 7vw, 72px);
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+
+  .header h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .header-sub {
+    color: var(--text-muted);
+    font-size: 15px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* === MAIN === */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 52px 24px 80px;
+  }
+
+  /* === ORDER STRIP === */
+  .order-strip {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 48px;
+  }
+
+  .order-label {
+    background: var(--accent);
+    color: #fff;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 14px 18px;
+    white-space: nowrap;
+    font-weight: 500;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+  }
+
+  .order-steps {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0 20px;
+    flex-wrap: wrap;
+    gap: 4px 0;
+  }
+
+  .order-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    padding: 14px 14px;
+    white-space: nowrap;
+  }
+
+  .order-step .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .order-arrow {
+    color: var(--text-dim);
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  /* === SECTION HEADING === */
+  .section-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .section-heading h2 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    color: #fff;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* === DOWNLOAD CARDS === */
+  .download-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .dl-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    overflow: hidden;
+  }
+
+  .dl-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .dl-card.driver::before  { background: var(--green); }
+  .dl-card.arduino::before { background: var(--blue); }
+  .dl-card.python::before  { background: var(--yellow); }
+  .dl-card.processing::before { background: var(--purple); }
+
+  .dl-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 36px rgba(0,0,0,0.4);
+  }
+
+  .dl-card.driver:hover  { border-color: var(--green); box-shadow: 0 12px 36px var(--green-bg); }
+  .dl-card.arduino:hover { border-color: var(--blue);  box-shadow: 0 12px 36px var(--blue-bg); }
+  .dl-card.python:hover  { border-color: var(--yellow); box-shadow: 0 12px 36px var(--yellow-bg); }
+  .dl-card.processing:hover { border-color: var(--purple); box-shadow: 0 12px 36px var(--purple-bg); }
+
+  .dl-step-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .driver .dl-step-tag     { color: var(--green); }
+  .arduino .dl-step-tag    { color: var(--blue); }
+  .python .dl-step-tag     { color: var(--yellow); }
+  .processing .dl-step-tag { color: var(--purple); }
+
+  .dl-icon { font-size: 32px; margin-bottom: 10px; }
+
+  .dl-name {
+    font-size: 20px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 3px;
+    letter-spacing: -0.3px;
+  }
+
+  .dl-version {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .dl-purpose {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin-bottom: 20px;
+    flex: 1;
+  }
+
+  .dl-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+    color: #fff;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.2px;
+  }
+
+  .driver .dl-btn     { background: var(--green); }
+  .arduino .dl-btn    { background: var(--blue); }
+  .python .dl-btn     { background: var(--yellow); color: #0d0d0d; }
+  .processing .dl-btn { background: var(--purple); }
+
+  .dl-btn:hover { opacity: 0.88; transform: scale(0.99); }
+
+  .dl-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  .dl-note {
+    margin-top: 11px;
+    font-size: 11.5px;
+    color: var(--text-dim);
+    line-height: 1.55;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .dl-note .warn-icon { flex-shrink: 0; }
+
+  /* === EXTRA LINKS SECTION === */
+  .extra-section {
+    margin-bottom: 48px;
+  }
+
+  .link-table {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .link-row {
+    display: grid;
+    grid-template-columns: 180px 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 15px 22px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+
+  .link-row:last-child { border-bottom: none; }
+  .link-row:hover { background: var(--surface2); }
+
+  .link-name {
+    font-weight: 700;
+    font-size: 13px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .link-name .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .link-url {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    word-break: break-all;
+  }
+
+  .link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .link-btn:hover { border-color: #555; color: #fff; background: #252525; }
+
+  /* === PIP COMMANDS === */
+  .pip-section {
+    margin-bottom: 48px;
+  }
+
+  .cmd-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  .cmd-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+
+  .cmd-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 1px;
+  }
+
+  .copy-btn:hover { border-color: #555; color: #fff; }
+  .copy-btn.copied { border-color: var(--green); color: var(--green); }
+
+  .cmd-body {
+    padding: 16px 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: #c8f7c5;
+    letter-spacing: 0.2px;
+  }
+
+  .cmd-body .prompt { color: var(--text-dim); user-select: none; }
+
+  /* === LIBRARY CARDS === */
+  .lib-section { margin-bottom: 48px; }
+
+  .lib-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .lib-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+
+  .lib-card:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,0.35); }
+  .lib-card.board:hover  { border-color: #f97316; box-shadow: 0 12px 36px rgba(249,115,22,0.1); }
+  .lib-card.sensor:hover { border-color: #06b6d4; box-shadow: 0 12px 36px rgba(6,182,212,0.1); }
+
+  .lib-card-top {
+    padding: 20px 22px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .lib-icon { font-size: 26px; flex-shrink: 0; margin-top: 2px; }
+
+  .lib-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 5px;
+  }
+
+  .board  .lib-tag  { color: #f97316; }
+  .sensor .lib-tag  { color: #06b6d4; }
+
+  .lib-name { font-size: 17px; font-weight: 800; color: #fff; letter-spacing: -0.3px; margin-bottom: 3px; }
+  .lib-by   { font-size: 11px; color: var(--text-dim); font-family: 'DM Mono', monospace; }
+
+  .lib-steps { padding: 16px 22px 18px; display: flex; flex-direction: column; gap: 10px; }
+
+  .lib-step { display: flex; gap: 12px; align-items: flex-start; }
+
+  .lib-step-num {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    font-size: 10px; font-weight: 700;
+    font-family: 'DM Mono', monospace;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+
+  .board  .lib-step-num { background: rgba(249,115,22,0.15); color: #f97316; }
+  .sensor .lib-step-num { background: rgba(6,182,212,0.15);  color: #06b6d4; }
+
+  .lib-step-text { font-size: 12.5px; color: var(--text-muted); line-height: 1.55; flex: 1; }
+  .lib-step-text strong { color: var(--text); }
+
+  .lib-search-row { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+
+  .lib-search-term {
+    font-family: 'DM Mono', monospace;
+    font-size: 11.5px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    flex: 1; font-weight: 500;
+  }
+
+  .board  .lib-search-term { background: rgba(249,115,22,0.1); color: #fdba74; border: 1px solid rgba(249,115,22,0.25); }
+  .sensor .lib-search-term { background: rgba(6,182,212,0.1);  color: #67e8f9; border: 1px solid rgba(6,182,212,0.25); }
+
+  .lib-copy-btn {
+    padding: 5px 12px; border-radius: 6px;
+    border: 1px solid var(--border); background: transparent;
+    color: var(--text-muted); font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 1px;
+    cursor: pointer; transition: all 0.15s; white-space: nowrap;
+  }
+
+  .lib-copy-btn:hover  { border-color: #555; color: #fff; }
+  .lib-copy-btn.copied { border-color: var(--green); color: var(--green); }
+
+  /* === ARDUINO URL === */
+  .arduino-url-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-top: 16px;
+    margin-bottom: 48px;
+  }
+
+  /* === FOOTER === */
+  footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+
+  footer strong { color: var(--text-muted); }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 600px) {
+    .order-strip { flex-direction: column; align-items: flex-start; }
+    .link-row { grid-template-columns: 1fr; gap: 6px; }
+    .link-btn { width: fit-content; }
+    .order-steps { padding: 10px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="badge">📦 GestureTech Workshop</div>
+  <h1>Downloads &amp; <em>Installation</em></h1>
+  <p class="header-sub">All drivers and software you need — direct links, no searching required.</p>
+</div>
+
+<div class="main">
+
+  <!-- RECOMMENDED ORDER -->
+  <div class="order-strip">
+    <div class="order-label">Install Order</div>
+    <div class="order-steps">
+      <div class="order-step"><span class="num">1</span> CP210x Driver</div>
+      <span class="order-arrow">→</span>
+      <div class="order-step"><span class="num">2</span> Arduino IDE</div>
+      <span class="order-arrow">→</span>
+      <div class="order-step"><span class="num">2b</span> Arduino Libraries</div>
+      <span class="order-arrow">→</span>
+      <div class="order-step"><span class="num">3</span> Python</div>
+      <span class="order-arrow">→</span>
+      <div class="order-step"><span class="num">4</span> Processing</div>
+    </div>
+  </div>
+
+  <!-- DOWNLOADS -->
+  <div class="section-heading">
+    <h2>Direct Download Links</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="download-grid">
+
+    <!-- CP210x DRIVER -->
+    <div class="dl-card driver">
+      <div class="dl-step-tag">Step 1 — Driver</div>
+      <div class="dl-icon">🔌</div>
+      <div class="dl-name">CP210x Driver</div>
+      <div class="dl-version">USB-TO-UART · Silicon Labs</div>
+      <div class="dl-purpose">Lets your PC recognize and communicate with the ESP32 over USB. Install this first before anything else.</div>
+      <a class="dl-btn" href="https://www.silabs.com/documents/public/software/CP210x_Windows_Drivers.zip" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download for Windows (.zip)
+      </a>
+      <div class="dl-note"><span class="warn-icon">📂</span> Extract the .zip, then run the <strong>.exe</strong> installer inside the folder.</div>
+    </div>
+
+    <!-- ARDUINO IDE -->
+    <div class="dl-card arduino">
+      <div class="dl-step-tag">Step 2 — IDE</div>
+      <div class="dl-icon">🔵</div>
+      <div class="dl-name">Arduino IDE</div>
+      <div class="dl-version">Version 2.x · Latest</div>
+      <div class="dl-purpose">Your main coding tool. Used to write and upload code to the ESP32 for all three projects.</div>
+      <a class="dl-btn" href="https://downloads.arduino.cc/arduino-ide/arduino-ide_latest_Windows_64bit.exe" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download for Windows (.exe)
+      </a>
+      <div class="dl-note"><span class="warn-icon">🍎</span> Mac / Linux: <a href="https://www.arduino.cc/en/software" target="_blank" style="color:#3b82f6">arduino.cc/en/software</a></div>
+    </div>
+
+    <!-- PYTHON AUTO-SETUP -->
+    <div class="dl-card python">
+      <div class="dl-step-tag">Step 3 — Language</div>
+      <div class="dl-icon">🟡</div>
+      <div class="dl-name">Python Auto-Setup</div>
+      <div class="dl-version">Installs Python 3.12.9 · Smart Script</div>
+      <div class="dl-purpose">Checks your current Python version automatically. If it's below 3.12 or missing, it removes the old version and installs the correct one — no manual steps needed.</div>
+      <a class="dl-btn" href="python_workshop_setup.zip" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Setup Script (.zip)
+      </a>
+      <div class="dl-note" style="flex-direction:column; gap:5px; margin-top:12px;">
+        <div style="display:flex;align-items:flex-start;gap:6px;"><span>🪟</span><span><strong style="color:var(--text)">Windows:</strong> Extract zip → double-click <code style="background:#2a2a2a;padding:1px 5px;border-radius:4px;font-family:'DM Mono',monospace;font-size:11px;">RUN_AS_ADMIN_Windows.bat</code></span></div>
+        <div style="display:flex;align-items:flex-start;gap:6px;"><span>🍎</span><span><strong style="color:var(--text)">Mac/Linux:</strong> Extract → run <code style="background:#2a2a2a;padding:1px 5px;border-radius:4px;font-family:'DM Mono',monospace;font-size:11px;">bash setup_python.sh</code></span></div>
+        <div style="display:flex;align-items:flex-start;gap:6px;"><span>✅</span><span>Already on 3.12+? The script skips installation automatically.</span></div>
+      </div>
+    </div>
+
+    <!-- PROCESSING -->
+    <div class="dl-card processing">
+      <div class="dl-step-tag">Step 4 — Visualization</div>
+      <div class="dl-icon">🟣</div>
+      <div class="dl-name">Processing</div>
+      <div class="dl-version">Version 4.3 · Windows 64-bit</div>
+      <div class="dl-purpose">Draws the 3D hand animation in Project 1. A separate program from Arduino IDE — both are needed.</div>
+      <a class="dl-btn" href="https://github.com/processing/processing4/releases/download/processing-1293-4.3/processing-4.3-windows-x64.zip" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download for Windows (.zip)
+      </a>
+      <div class="dl-note"><span class="warn-icon">🍎</span> Mac / Linux: <a href="https://processing.org/download" target="_blank" style="color:#a855f7">processing.org/download</a></div>
+    </div>
+
+  </div>
+
+  <!-- ARDUINO LIBRARIES -->
+  <div class="lib-section">
+    <div class="section-heading">
+      <h2>Arduino Libraries to Install</h2>
+      <div class="section-line"></div>
+    </div>
+    <p style="color:var(--text-muted); font-size:13px; margin-bottom:4px;">After installing Arduino IDE, you need to add two things inside it — the <strong style="color:var(--text)">ESP32 board package</strong> and the <strong style="color:var(--text)">MPU6050 sensor library</strong>. Both are installed directly within the IDE.</p>
+
+    <div class="lib-grid">
+
+      <!-- ESP32 BOARD -->
+      <div class="lib-card board">
+        <div class="lib-card-top">
+          <div class="lib-icon">🧩</div>
+          <div>
+            <div class="lib-tag">Board Package · Board Manager</div>
+            <div class="lib-name">ESP32 by Espressif</div>
+            <div class="lib-by">via · Tools → Board → Board Manager</div>
+          </div>
+        </div>
+        <div class="lib-steps">
+          <div class="lib-step">
+            <div class="lib-step-num">1</div>
+            <div class="lib-step-text">Open Arduino IDE → <strong>File → Preferences</strong></div>
+          </div>
+          <div class="lib-step">
+            <div class="lib-step-num">2</div>
+            <div class="lib-step-text">Paste this URL into <strong>Additional Board Manager URLs</strong> and click OK:
+              <div class="lib-search-row">
+                <span class="lib-search-term" id="boardUrl" style="font-size:10px; word-break:break-all;">https://espressif.github.io/arduino-esp32/package_esp32_index.json</span>
+                <button class="lib-copy-btn" onclick="copyLib(this, 'https://espressif.github.io/arduino-esp32/package_esp32_index.json')">Copy</button>
+              </div>
+            </div>
+          </div>
+          <div class="lib-step">
+            <div class="lib-step-num">3</div>
+            <div class="lib-step-text">Go to <strong>Tools → Board → Board Manager</strong> and search:
+              <div class="lib-search-row">
+                <span class="lib-search-term">esp32</span>
+                <button class="lib-copy-btn" onclick="copyLib(this, 'esp32')">Copy</button>
+              </div>
+            </div>
+          </div>
+          <div class="lib-step">
+            <div class="lib-step-num">4</div>
+            <div class="lib-step-text">Find <strong>"esp32 by Espressif Systems"</strong> → click <strong>Install</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MPU6050_light LIBRARY -->
+      <div class="lib-card sensor">
+        <div class="lib-card-top">
+          <div class="lib-icon">📡</div>
+          <div>
+            <div class="lib-tag">Sensor Library · Library Manager</div>
+            <div class="lib-name">MPU6050_light</div>
+            <div class="lib-by">by Richard Feliciano · Tools → Manage Libraries</div>
+          </div>
+        </div>
+        <div class="lib-steps">
+          <div class="lib-step">
+            <div class="lib-step-num">1</div>
+            <div class="lib-step-text">Open Arduino IDE → <strong>Tools → Manage Libraries</strong></div>
+          </div>
+          <div class="lib-step">
+            <div class="lib-step-num">2</div>
+            <div class="lib-step-text">In the search bar, type:
+              <div class="lib-search-row">
+                <span class="lib-search-term">MPU6050_light</span>
+                <button class="lib-copy-btn" onclick="copyLib(this, 'MPU6050_light')">Copy</button>
+              </div>
+            </div>
+          </div>
+          <div class="lib-step">
+            <div class="lib-step-num">3</div>
+            <div class="lib-step-text">Find <strong>"MPU6050_light by Richard Feliciano"</strong> → click <strong>Install</strong></div>
+          </div>
+          <div class="lib-step">
+            <div class="lib-step-num">4</div>
+            <div class="lib-step-text">If prompted to install dependencies, click <strong>"Install All"</strong></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PIP PACKAGES -->
+  <div class="pip-section">
+    <div class="section-heading">
+      <h2>Python Packages (pip)</h2>
+      <div class="section-line"></div>
+    </div>
+    <p style="color:var(--text-muted); font-size:13px; margin-bottom:16px;">After installing Python, open <strong style="color:var(--text)">Command Prompt</strong> and run these commands to install the required packages for Project 2.</p>
+
+    <div class="cmd-block">
+      <div class="cmd-header">
+        <span class="cmd-label">Command Prompt — Install Both at Once</span>
+        <button class="copy-btn" onclick="copyCmd(this, 'pip install pyserial keyboard')">Copy</button>
+      </div>
+      <div class="cmd-body"><span class="prompt">C:\&gt; </span>pip install pyserial keyboard</div>
+    </div>
+
+    <div class="cmd-block">
+      <div class="cmd-header">
+        <span class="cmd-label">Or individually</span>
+      </div>
+      <div class="cmd-body">
+        <span class="prompt">C:\&gt; </span>pip install pyserial<br>
+        <span class="prompt">C:\&gt; </span>pip install keyboard
+      </div>
+    </div>
+  </div>
+
+  <!-- ARDUINO BOARD URL -->
+  <div class="extra-section">
+    <div class="section-heading">
+      <h2>Arduino — ESP32 Board URL</h2>
+      <div class="section-line"></div>
+    </div>
+    <p style="color:var(--text-muted); font-size:13px; margin-bottom:14px;">Paste this into <strong style="color:var(--text)">Arduino IDE → File → Preferences → Additional Board Manager URLs</strong> to add ESP32 support.</p>
+    <div class="arduino-url-block">
+      <div class="cmd-header">
+        <span class="cmd-label">Board Manager URL</span>
+        <button class="copy-btn" onclick="copyCmd(this, 'https://espressif.github.io/arduino-esp32/package_esp32_index.json')">Copy</button>
+      </div>
+      <div class="cmd-body" style="color:#93c5fd; word-break:break-all;">https://espressif.github.io/arduino-esp32/package_esp32_index.json</div>
+    </div>
+    <p style="color:var(--text-dim); font-size:12px; margin-top:12px;">Then go to <strong style="color:var(--text-muted)">Tools → Board → Board Manager</strong> → search <code style="background:var(--surface2); padding:2px 6px; border-radius:4px; font-family:'DM Mono',monospace; font-size:11px; color:#c8f7c5;">esp32</code> → install <em>"esp32 by Espressif Systems"</em>. Then install the <code style="background:var(--surface2); padding:2px 6px; border-radius:4px; font-family:'DM Mono',monospace; font-size:11px; color:#c8f7c5;">MPU6050_light</code> library from <strong>Tools → Manage Libraries</strong>.</p>
+  </div>
+
+  <!-- ALL LINKS TABLE -->
+  <div class="extra-section">
+    <div class="section-heading">
+      <h2>All Links at a Glance</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="link-table">
+      <div class="link-row">
+        <div class="link-name"><span class="dot" style="background:var(--green)"></span>CP210x Driver</div>
+        <div class="link-url">silabs.com/documents/public/software/CP210x_Windows_Drivers.zip</div>
+        <a class="link-btn" href="https://www.silabs.com/documents/public/software/CP210x_Windows_Drivers.zip" target="_blank" rel="noopener">
+          ↓ Download
+        </a>
+      </div>
+      <div class="link-row">
+        <div class="link-name"><span class="dot" style="background:var(--blue)"></span>Arduino IDE 2.x</div>
+        <div class="link-url">downloads.arduino.cc/arduino-ide/arduino-ide_latest_Windows_64bit.exe</div>
+        <a class="link-btn" href="https://downloads.arduino.cc/arduino-ide/arduino-ide_latest_Windows_64bit.exe" target="_blank" rel="noopener">
+          ↓ Download
+        </a>
+      </div>
+      <div class="link-row">
+        <div class="link-name"><span class="dot" style="background:var(--yellow)"></span>Python Auto-Setup</div>
+        <div class="link-url">python_workshop_setup.zip — auto-checks version, removes old, installs 3.12.9</div>
+        <a class="link-btn" href="python_workshop_setup.zip" download>
+          ↓ Download
+        </a>
+      </div>
+      <div class="link-row">
+        <div class="link-name"><span class="dot" style="background:var(--purple)"></span>Processing 4.3</div>
+        <div class="link-url">github.com/processing/processing4/releases/download/…/processing-4.3-windows-x64.zip</div>
+        <a class="link-btn" href="https://github.com/processing/processing4/releases/download/processing-1293-4.3/processing-4.3-windows-x64.zip" target="_blank" rel="noopener">
+          ↓ Download
+        </a>
+      </div>
+      <div class="link-row">
+        <div class="link-name"><span class="dot" style="background:var(--accent)"></span>Arduino (Mac/Linux)</div>
+        <div class="link-url">arduino.cc/en/software</div>
+        <a class="link-btn" href="https://www.arduino.cc/en/software" target="_blank" rel="noopener">
+          ↗ Open
+        </a>
+      </div>
+      <div class="link-row">
+        <div class="link-name"><span class="dot" style="background:var(--accent)"></span>Processing (Mac/Linux)</div>
+        <div class="link-url">processing.org/download</div>
+        <a class="link-btn" href="https://processing.org/download" target="_blank" rel="noopener">
+          ↗ Open
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <strong>GestureTech Workshop</strong> — Downloads &amp; Installation Reference<br>
+  <span>All links are direct installers. Refer to the main guide for setup instructions after downloading.</span>
+</footer>
+
+<script>
+  function copyCmd(btn, text) {
+    navigator.clipboard.writeText(text).then(() => {
+      btn.classList.add('copied');
+      btn.textContent = '✓ Copied';
+      setTimeout(() => { btn.classList.remove('copied'); btn.textContent = 'Copy'; }, 2000);
+    });
+  }
+
+  function copyLib(btn, text) {
+    navigator.clipboard.writeText(text).then(() => {
+      btn.classList.add('copied');
+      btn.textContent = '✓ Copied';
+      setTimeout(() => { btn.classList.remove('copied'); btn.textContent = 'Copy'; }, 2000);
+    });
+  }
+</script>
+</body>
+</html>
